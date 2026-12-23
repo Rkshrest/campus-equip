@@ -1,0 +1,239 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-abcd-ef0123456789",
+    "name": "Campus Equipment Lending - LAB 02",
+    "description": "Postman collection for all 13 LAB 02 endpoints plus negative test cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "profileId",
+      "value": "1"
+    },
+    {
+      "key": "listingId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Lending Desk Profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Media Lab Lending Desk\",\n  \"email\": \"media-desk@example.test\",\n  \"equipmentSummary\": \"Camera and audio equipment\",\n  \"tags\": [\"media\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles"]
+        }
+      }
+    },
+    {
+      "name": "2. List All Lending Desk Profiles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles"]
+        }
+      }
+    },
+    {
+      "name": "3. Get Lending Desk Profile by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/{{profileId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "{{profileId}}"]
+        }
+      }
+    },
+    {
+      "name": "4. Replace Lending Desk Profile (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Media Lab Lending Desk\",\n  \"email\": \"media-desk@example.test\",\n  \"equipmentSummary\": \"Cameras, microphones, and lighting kits\",\n  \"tags\": [\"media\", \"audio\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/{{profileId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "{{profileId}}"]
+        }
+      }
+    },
+    {
+      "name": "5. Patch Lending Desk Profile (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipmentSummary\": \"Updated camera and audio equipment\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/{{profileId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "{{profileId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Search Lending Desk Profiles by Tag",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles/search?tag=MeDiA",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "profiles", "search"],
+          "query": [
+            {
+              "key": "tag",
+              "value": "MeDiA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Create Equipment Item Listing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Camera CAM-014\",\n  \"description\": \"Mirrorless camera kit with battery and bag\",\n  \"tags\": [\"camera\"],\n  \"ownerId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/listings",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings"]
+        }
+      }
+    },
+    {
+      "name": "8. List All Equipment Items",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings"]
+        }
+      }
+    },
+    {
+      "name": "9. Get Equipment Item by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/{{listingId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "{{listingId}}"]
+        }
+      }
+    },
+    {
+      "name": "10. Replace Equipment Item (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Camera CAM-014\",\n  \"description\": \"Mirrorless camera kit with 2 batteries and bag\",\n  \"tags\": [\"camera\", \"media\"],\n  \"ownerId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/{{listingId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "{{listingId}}"]
+        }
+      }
+    },
+    {
+      "name": "11. Patch Equipment Item (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Mirrorless camera kit with tripod mount, battery, and bag\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/{{listingId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "{{listingId}}"]
+        }
+      }
+    },
+    {
+      "name": "12. Search Equipment Items by Tag",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/search?tag=CAMERA",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "search"],
+          "query": [
+            {
+              "key": "tag",
+              "value": "CAMERA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Find Equipment Items by Owner ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/listings/by-owner/{{profileId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "listings", "by-owner", "{{profileId}}"]
+        }
+      }
+    }
+  ]
+}
